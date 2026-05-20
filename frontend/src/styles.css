@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 60% 98%;
+    --foreground: 228 31% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 228 31% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 31% 16%;
+    --primary: 242 88% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 40% 95%;
+    --secondary-foreground: 228 31% 16%;
+    --muted: 223 45% 95%;
+    --muted-foreground: 224 14% 42%;
+    --accent: 191 89% 55%;
+    --accent-foreground: 228 31% 16%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 224 33% 88%;
+    --input: 224 33% 88%;
+    --ring: 241 90% 66%;
+    --radius: 0.9rem;
+
+    --gradient-bg: radial-gradient(circle at 15% 20%, hsl(248 100% 97%) 0%, transparent 48%),
+      radial-gradient(circle at 80% 0%, hsl(192 100% 93%) 0%, transparent 44%),
+      linear-gradient(160deg, hsl(220 75% 98%) 0%, hsl(228 100% 99%) 48%, hsl(212 100% 97%) 100%);
+    --gradient-hero: linear-gradient(130deg, hsl(248 95% 65%) 0%, hsl(223 93% 65%) 48%, hsl(190 95% 57%) 100%);
+    --gradient-soft: linear-gradient(145deg, hsl(0 0% 100% / 0.78), hsl(226 100% 98% / 0.62));
+    --glass-bg: hsl(0 0% 100% / 0.62);
+    --glass-border: hsl(0 0% 100% / 0.62);
+    --glass-overlay: hsl(236 100% 99% / 0.42);
+    --input-surface: hsl(0 0% 100% / 0.92);
+    --input-border: hsl(225 34% 80% / 0.9);
+    --input-surface-hover: hsl(0 0% 100% / 0.98);
+    --input-border-hover: hsl(227 44% 72% / 0.95);
+    --shadow-soft: 0 8px 30px -14px hsl(234 55% 40% / 0.26);
+    --shadow-medium: 0 14px 45px -18px hsl(236 56% 34% / 0.3);
+    --shadow-elevated: 0 20px 60px -20px hsl(238 62% 28% / 0.34);
+    --inner-highlight: inset 0 1px 0 hsl(0 0% 100% / 0.72);
+    --glow-primary: 0 0 0 1px hsl(242 95% 72% / 0.42), 0 0 28px hsl(242 95% 72% / 0.36);
+    --glow-accent: 0 0 0 1px hsl(191 96% 62% / 0.4), 0 0 26px hsl(191 96% 62% / 0.28);
+  }
+
+  .dark {
+    --background: 230 34% 10%;
+    --foreground: 219 31% 93%;
+    --card: 229 33% 13%;
+    --card-foreground: 219 31% 93%;
+    --popover: 230 30% 12%;
+    --popover-foreground: 219 31% 93%;
+    --primary: 246 89% 72%;
+    --primary-foreground: 236 45% 10%;
+    --secondary: 227 24% 19%;
+    --secondary-foreground: 219 31% 93%;
+    --muted: 229 22% 19%;
+    --muted-foreground: 220 16% 70%;
+    --accent: 191 92% 60%;
+    --accent-foreground: 236 45% 10%;
+    --destructive: 0 71% 46%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 228 21% 27%;
+    --input: 228 21% 27%;
+    --ring: 246 89% 72%;
+
+    --gradient-bg: radial-gradient(circle at 0% 0%, hsl(250 72% 24% / 0.58) 0%, transparent 38%),
+      radial-gradient(circle at 100% 0%, hsl(192 100% 22% / 0.45) 0%, transparent 40%),
+      linear-gradient(165deg, hsl(232 36% 10%) 0%, hsl(229 34% 10%) 45%, hsl(234 32% 8%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(250 100% 76%) 0%, hsl(224 100% 70%) 52%, hsl(190 95% 64%) 100%);
+    --gradient-soft: linear-gradient(145deg, hsl(236 28% 18% / 0.8), hsl(230 24% 16% / 0.74));
+    --glass-bg: hsl(229 32% 17% / 0.56);
+    --glass-border: hsl(0 0% 100% / 0.16);
+    --glass-overlay: hsl(232 52% 24% / 0.4);
+    --input-surface: hsl(229 29% 18% / 0.88);
+    --input-border: hsl(224 23% 36% / 0.9);
+    --input-surface-hover: hsl(229 29% 21% / 0.92);
+    --input-border-hover: hsl(234 48% 62% / 0.85);
+    --shadow-soft: 0 10px 34px -16px hsl(243 70% 3% / 0.66);
+    --shadow-medium: 0 16px 48px -18px hsl(243 66% 4% / 0.72);
+    --shadow-elevated: 0 24px 70px -20px hsl(245 72% 3% / 0.86);
+    --inner-highlight: inset 0 1px 0 hsl(0 0% 100% / 0.16);
+    --glow-primary: 0 0 0 1px hsl(246 100% 78% / 0.46), 0 0 30px hsl(246 100% 74% / 0.42);
+    --glow-accent: 0 0 0 1px hsl(191 98% 68% / 0.44), 0 0 28px hsl(191 98% 68% / 0.32);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--gradient-bg);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--inner-highlight), var(--shadow-soft);
+    backdrop-filter: blur(18px);
+  }
+
+  .glass-panel-strong {
+    background: color-mix(in srgb, var(--glass-bg) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--glass-border) 90%, transparent);
+    box-shadow: var(--inner-highlight), var(--shadow-medium);
+    backdrop-filter: blur(24px);
+  }
+
+  .hero-gradient-text {
+    background-image: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .surface-gradient {
+    background-image: var(--gradient-soft);
+  }
+
+  .premium-transition {
+    transition: all 280ms ease-in-out;
+  }
+
+  .interactive-elevate {
+    transition: transform 280ms ease-in-out, box-shadow 280ms ease-in-out, border-color 280ms ease-in-out, background-color 280ms ease-in-out;
+  }
+
+  .interactive-elevate:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--inner-highlight), var(--shadow-medium);
+  }
+
+  .interactive-elevate:active {
+    transform: translateY(0);
+  }
+
+  .premium-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.38) transparent;
+  }
+
+  .premium-scrollbar::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .premium-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.34);
+    border-radius: 999px;
+  }
+
+  .premium-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
